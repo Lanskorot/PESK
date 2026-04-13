@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+.env
+
+# Database
+*.db
+data/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.pid
+
+# Logs
+*.log
+logs/

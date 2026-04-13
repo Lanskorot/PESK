@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"   # меняем порт на хосте, чтобы избежать конфликта с локальным Redis
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - SECRET_KEY=your-secret-key
+      - JWT_SECRET=jwt-secret-key
+    volumes:
+      - ./data:/app/data   # монтируем папку для БД, а не файл
+    restart: unless-stopped
